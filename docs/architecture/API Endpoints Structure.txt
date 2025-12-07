@@ -1,0 +1,56 @@
+API Root: /api/v1/
+├── /auth/
+│   ├── POST   /login/
+│   ├── POST   /register/
+│   ├── POST   /logout/
+│   └── POST   /refresh/
+│
+├── /users/
+│   ├── GET    /profile/
+│   ├── PUT    /profile/
+│   ├── GET    /vendor/{id}/
+│   └── POST   /become-vendor/
+│
+├── /products/
+│   ├── GET    /                     # List products
+│   ├── POST   /                     # Create product (vendor)
+│   ├── GET    /{slug}/              # Product detail
+│   ├── PUT    /{slug}/              # Update product
+│   ├── DELETE /{slug}/              # Delete product
+│   ├── GET    /categories/          # List categories
+│   ├── GET    /tags/                # List tags
+│   ├── POST   /{slug}/submit/       # Submit for review
+│   └── POST   /{slug}/screenshots/  # Upload screenshot
+│
+├── /vendor/
+│   ├── GET    /dashboard/           # Vendor dashboard
+│   ├── GET    /products/            # My products
+│   ├── GET    /sales/               # Sales analytics
+│   ├── GET    /payouts/             # Payout history
+│   └── POST   /payout-request/      # Request payout
+│
+├── /orders/
+│   ├── POST   /checkout/            # Create order
+│   ├── GET    /{order_number}/      # Order detail
+│   ├── GET    /my-orders/           # My purchase history
+│   ├── POST   /{order_number}/refund/ # Request refund
+│   └── GET    /{order_number}/download/ # Download product
+│
+├── /payments/
+│   ├── POST   /stripe-webhook/      # Stripe webhook
+│   ├── POST   /paypal-webhook/      # PayPal webhook
+│   └── GET    /tax/calculate/       # Calculate tax
+│
+├── /search/
+│   ├── GET    /                     # Global search
+│   ├── GET    /suggest/             # Search suggestions
+│   └── GET    /advanced/            # Advanced filters
+│
+└── /admin/
+    ├── GET    /dashboard/           # Admin dashboard
+    ├── GET    /pending-products/    # Pending approvals
+    ├── POST   /products/{id}/approve/
+    ├── POST   /products/{id}/reject/
+    ├── GET    /refund-requests/     # Pending refunds
+    ├── POST   /refund/{id}/process/
+    └── GET    /analytics/           # Site analytics

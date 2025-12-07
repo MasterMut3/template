@@ -1,0 +1,27 @@
+sequenceDiagram
+    Buyer->>+Frontend: Select Product
+    Frontend->>+API: POST /api/orders/checkout/
+    API->>+Stripe: Create Payment Intent
+    Stripe-->>-API: payment_intent_id, client_secret
+    API-->>-Frontend: Return checkout data
+    
+    Frontend->>+Stripe Elements: Collect payment info
+    Stripe Elements->>+Stripe: Confirm payment
+    Stripe-->>-Stripe Elements: Payment success
+    
+    Stripe->>+Webhook: Send payment.succeeded
+    Webhook->>+API: POST /api/payments/stripe-webhook/
+    
+    alt Payment Valid
+        API->>+Database: Create Order (COMPLETED)
+        API->>+LicenseService: Generate license key
+        LicenseService-->>-API: License key
+        API->>+EmailService: Send download link
+        API->>+VendorWallet: Add funds (minus commission)
+    else Payment Failed
+        API->>+Database: Create Order (FAILED)
+        API->>+EmailService: Send failure notification
+    end
+    
+    API-->>-Webhook: 200 OK
+    Frontend-->>Buyer: Redirect to success page

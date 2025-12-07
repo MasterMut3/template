@@ -1,0 +1,78 @@
+graph TB
+    subgraph "Frontend Layer"
+        FE1[Next.js Web App]
+        FE2[Vendor Dashboard]
+        FE3[Admin Panel]
+        FE4[Buyer Portal]
+    end
+
+    subgraph "API Gateway"
+        GW[Nginx/Cloudflare]
+    end
+
+    subgraph "Backend Layer"
+        subgraph "Django REST API"
+            AUTH[Authentication Service]
+            PROD[Product Service]
+            PAYM[Payment Service]
+            NOTIF[Notification Service]
+            SEARCH[Search Service]
+        end
+        
+        subgraph "Microservices"
+            LICENSE[License Generator]
+            TAX[Tax Calculator]
+            ANALYTICS[Analytics Engine]
+        end
+    end
+
+    subgraph "Data Layer"
+        DB1[(PostgreSQL - Main)]
+        DB2[(Redis - Cache)]
+        DB3[(ElasticSearch)]
+        S3[AWS S3 Storage]
+    end
+
+    subgraph "External Services"
+        STRIPE[Stripe]
+        PAYPAL[PayPal]
+        TAXJAR[TaxJar/Sovos]
+        SENDGRID[SendGrid]
+    end
+
+    subgraph "Admin Infrastructure"
+        ADMIN[Admin Console]
+        MONITOR[Monitoring]
+        LOGS[Logging]
+    end
+
+    %% Connections
+    FE1 --> GW
+    FE2 --> GW
+    FE3 --> GW
+    FE4 --> GW
+    
+    GW --> AUTH
+    GW --> PROD
+    GW --> PAYM
+    
+    AUTH --> DB1
+    PROD --> DB1
+    PROD --> S3
+    PAYM --> STRIPE
+    PAYM --> PAYPAL
+    PAYM --> TAXJAR
+    
+    PROD --> LICENSE
+    PAYM --> TAX
+    
+    PROD --> SEARCH
+    SEARCH --> DB3
+    
+    NOTIF --> SENDGRID
+    
+    ANALYTICS --> DB2
+    ANALYTICS --> DB1
+    
+    ADMIN --> MONITOR
+    MONITOR --> LOGS
